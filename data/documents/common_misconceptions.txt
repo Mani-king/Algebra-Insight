@@ -1,0 +1,81 @@
+COMMON ALGEBRA MISCONCEPTIONS
+
+1. DISTRIBUTIVE PROPERTY ERROR
+
+Incorrect:
+3(x + 4) = 3x + 4
+
+Correct:
+3(x + 4) = 3x + 12
+
+Explanation:
+The multiplier must multiply every term inside the parentheses.
+
+Likely misconception:
+The student applies multiplication to only the first term.
+
+Teaching strategy:
+Use visual examples and ask students to expand several expressions.
+
+2. INCORRECT SUBTRACTION
+
+Incorrect:
+2x + 6 = 14
+2x = 11
+
+Correct:
+2x + 6 = 14
+2x = 8
+
+Explanation:
+The student must subtract 6 from both sides.
+
+Likely misconception:
+The student does not correctly apply inverse operations.
+
+Teaching strategy:
+Emphasize balance and equality on both sides.
+
+3. DIVISION ERROR
+
+Incorrect:
+3x = 15
+x = 12
+
+Correct:
+3x = 15
+x = 5
+
+Explanation:
+Divide both sides by 3.
+
+Likely misconception:
+The student confuses division with subtraction.
+
+4. SIGN ERROR
+
+Incorrect:
+x - 5 = 10
+x = 5
+
+Correct:
+x - 5 = 10
+x = 15
+
+Explanation:
+Add 5 to both sides.
+
+Likely misconception:
+The student incorrectly handles negative and positive signs.
+
+5. EQUALITY MISCONCEPTION
+
+An equation must remain balanced throughout every transformation.
+
+Any operation performed on one side must also be performed on the other side.
+
+IMPORTANT TEACHING PRINCIPLE
+
+Two students may produce the same incorrect final answer through different mathematical mistakes.
+
+Therefore, analyzing intermediate working steps is important for identifying likely misconceptions.

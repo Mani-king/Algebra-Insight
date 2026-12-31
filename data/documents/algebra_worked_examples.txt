@@ -1,0 +1,79 @@
+ALGEBRA WORKED EXAMPLES
+
+EXAMPLE 1: DISTRIBUTIVE PROPERTY
+
+Question:
+2(x + 3) = 14
+
+Correct solution:
+
+2x + 6 = 14
+2x = 14 - 6
+2x = 8
+x = 4
+
+EXAMPLE 2: INCORRECT DISTRIBUTION
+
+Student working:
+
+2(x + 3) = 14
+2x + 3 = 14
+2x = 11
+x = 5.5
+
+First incorrect step:
+2x + 3 = 14
+
+Likely misconception:
+Distributive property error.
+
+Correction:
+2 must multiply both x and 3.
+
+Correct expansion:
+2x + 6 = 14
+
+EXAMPLE 3: INCORRECT SUBTRACTION
+
+Student working:
+
+2(x + 3) = 14
+2x + 6 = 14
+2x = 11
+x = 5.5
+
+First incorrect step:
+2x = 11
+
+Likely misconception:
+Incorrect inverse operation.
+
+Correction:
+Subtract 6 from 14.
+
+Correct transformation:
+2x = 8
+
+EXAMPLE 4: SAME ANSWER, DIFFERENT MISTAKES
+
+Student A:
+2(x + 3) = 14
+2x + 3 = 14
+2x = 11
+x = 5.5
+
+Student B:
+2(x + 3) = 14
+2x + 6 = 14
+2x = 11
+x = 5.5
+
+Both students have the same final answer.
+
+However:
+
+Student A has a likely distributive property misconception.
+
+Student B has a likely inverse-operation misconception.
+
+This illustrates why Algebra Insight analyzes the first incorrect transformation instead of relying only on the final answer.
