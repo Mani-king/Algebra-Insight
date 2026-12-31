@@ -1,868 +1,337 @@
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-pip list
+# 🧠 Algebra Insight
+### An Explainable AI System for Algebraic Misconception Detection
 
-College RAG Agent --- Workshop & Hackathon Starter Kit
+<p align="center">
+  <strong>Understand the mistake, not just the answer.</strong>
+</p>
 
-This is a ready-made Agentic RAG starter project for a 2-day GenAI
-workshop and 3rd-day hackathon.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-blue?logo=python" />
+  <img src="https://img.shields.io/badge/Framework-Streamlit-red?logo=streamlit" />
+  <img src="https://img.shields.io/badge/AI-Agentic%20RAG-purple" />
+  <img src="https://img.shields.io/badge/Math-SymPy-green" />
+  <img src="https://img.shields.io/badge/Team-3%20Members-orange" />
+</p>
 
-Students should not rebuild the RAG system during the hackathon.
-They should adapt the starter kit to solve their problem statement.
+---
 
-1. What is already provided?
+## 📌 Overview
 
-The starter project already contains:
+Algebra Insight is an AI-powered educational prototype designed to identify and explain students' algebraic misconceptions by analyzing their individual problem-solving steps.
 
-PDF loading
-Text chunking
-Local embeddings using all-MiniLM-L6-v2
-ChromaDB vector storage
-Semantic retrieval
-Knowledge-base search tool
-OpenRouter LLM integration
-Agent-based tool selection
-DuckDuckGo web-search tool
-Streamlit UI
+Traditional mathematical evaluation often focuses on the final answer. However, two students can arrive at the same incorrect answer through completely different mathematical mistakes.
 
-Basic architecture:
+Algebra Insight addresses this problem by examining intermediate calculations, detecting the first incorrect transformation, verifying mathematical correctness, and providing explanations and targeted practice.
 
-PDF Documents
-     ↓
-PDF Loader
-     ↓
-Chunking
-     ↓
-Local Embeddings
-     ↓
-ChromaDB
-     ↓
-Knowledge Search Tool
-     ↓
-Agent
-     ↓
-OpenRouter LLM
-     ↓
-Final Answer
+**Our goal is to move beyond answer checking towards understanding how students think.**
 
-The agent can also use web search:
+---
 
-                 USER
-                   ↓
-                 AGENT
-                /     \
-               ↓       ↓
-        Knowledge     Web Search
-           Tool          Tool
-             ↓            ↓
-          ChromaDB     DuckDuckGo
-             ↓            ↓
-            PDFs       Internet
-2. The most important hackathon rule
+## 🚨 Problem Statement
 
-Do not ask:
+Consider the equation:
 
-How do I rebuild this RAG project?
+`2(x + 3) = 14`
 
-Ask:
+Two students solve it differently.
 
-How can I use this RAG Agent to solve my problem statement?
+**Student A – Distributive Property Error**
 
-The starter kit is the engine. The students build the solution.
+```text
+2(x + 3) = 14
+2x + 3 = 14
+2x = 11
+x = 5.5
+```
 
-3. Project structure
-Rag Agent/
+**Student B – Inverse Operation Error**
+
+```text
+2(x + 3) = 14
+2x + 6 = 14
+2x = 11
+x = 5.5
+```
+
+Both students arrive at the same incorrect answer: `x = 5.5`.
+
+However, their first mistakes are different.
+
+| Student | First Incorrect Step | Detected Misconception |
+|---|---|---|
+| Student A | 2x + 3 = 14 | Distributive property error |
+| Student B | 2x = 11 | Incorrect inverse operation |
+
+Algebra Insight identifies these differences instead of treating both students as having the same problem.
+
+---
+
+## ✨ Key Features
+
+### 1. Step-by-Step Algebra Analysis
+- Accepts algebraic equations and student working.
+- Examines mathematical transformations.
+- Identifies the first incorrect step.
+- Provides the mathematically correct transformation.
+
+### 2. Misconception Detection
+- Identifies potential algebraic misconceptions.
+- Differentiates between errors that produce the same final answer.
+- Provides a likely explanation for the detected mistake.
+
+### 3. Mathematical Verification
+- Uses SymPy for symbolic mathematical operations.
+- Checks mathematical equivalence.
+- Verifies final answers against the original equation.
+
+### 4. AI-Powered Explanations
+- Uses an AI agent to generate contextual explanations.
+- Uses retrieval-augmented generation (RAG) to retrieve relevant mathematical knowledge.
+- Helps students understand why their approach was incorrect.
+
+### 5. Knowledge Base Retrieval
+- Retrieves relevant algebra concepts.
+- Uses mathematical fundamentals, worked examples, and common misconceptions.
+- Provides supporting educational context.
+
+### 6. Targeted Practice
+- Generates practice questions based on identified misconceptions.
+- Encourages students to improve their understanding through additional exercises.
+
+---
+
+## 🏗️ System Architecture
+
+Algebra Insight combines deterministic mathematical verification with an AI-powered retrieval and explanation pipeline.
+
+```text
+          STUDENT INPUT
+                |
+                v
+       Equation + Working
+                |
+                v
+       ALGEBRA ANALYSIS
+                |
+                v
+       SymPy Verification
+                |
+                v
+      First Error Detection
+                |
+                v
+       Misconception Analysis
+                |
+                v
+         AI AGENT (LLM)
+                |
+                v
+       RAG KNOWLEDGE RETRIEVAL
+                |
+                v
+       Contextual Explanation
+                |
+                v
+       Targeted Practice
+                |
+                v
+        STREAMLIT DASHBOARD
+```
+
+### Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core application development |
+| Streamlit | Interactive user interface |
+| SymPy | Symbolic mathematical verification |
+| LangChain | AI agent and tool orchestration |
+| ChromaDB | Vector database |
+| Hugging Face Embeddings | Text embeddings |
+| OpenRouter | LLM API access |
+| DuckDuckGo Search | External information retrieval |
+
+---
+
+## 📂 Project Structure
+
+```text
+Algebra-Insight/
 │
 ├── app/
 │   ├── agents/
-│   │   ├── rag_agent.py
-│   │   └── tools.py
-│   │
-│   ├── embeddings/
-│   │   └── embedding_manager.py
-│   │
-│   ├── retrieval/
-│   │   └── retriever.py
-│   │
-│   ├── vectorstore/
-│   │   └── chroma_manager.py
-│   │
 │   ├── loaders/
-│   │   └── pdf_loader.py
-│   │
+│   ├── prompts/
+│   ├── rag/
+│   ├── retrieval/
+│   ├── vectorstore/
+│   ├── utils/
 │   ├── config.py
 │   └── main.py
 │
 ├── data/
-│   ├── documents/
-│   │   └── your PDFs
-│   │
-│   └── chroma_db/
+│   └── documents/
 │
-├── .env
-├── .gitignore
-├── requirements.txt
 ├── ingest.py
 ├── run.py
-└── README.md
-4. What each important file does
-app/config.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
-Contains the API key, LLM model, document path, ChromaDB path, embedding
-model, chunk settings, and retrieval settings.
+---
 
-app/loaders/pdf_loader.py
+## ⚙️ Installation and Setup
 
-Reads PDF documents and converts them into documents for the RAG
-pipeline.
+### Prerequisites
 
-app/embeddings/embedding_manager.py
+- Python 3.12
+- pip
+- OpenRouter API key
 
-Creates local embeddings using:
+### 1. Clone the Repository
 
-all-MiniLM-L6-v2
+```bash
+git clone https://github.com/Mani-king/Algebra-Insight.git
+cd Algebra-Insight
+```
 
-No Gemini API is required for embeddings.
+### 2. Create a Virtual Environment
 
-app/vectorstore/chroma_manager.py
-
-Creates/loads ChromaDB and stores document vectors.
-
-app/retrieval/retriever.py
-
-Performs similarity search and retrieves relevant chunks.
-
-app/agents/tools.py
-
-Contains the tools available to the agent:
-
-search_knowledge_base
-web_search
-
-This is one of the main files students can extend.
-
-app/agents/rag_agent.py
-
-Creates the agent and defines the LLM, system prompt, tools, and agent
-behavior.
-
-This is another major file students can customize.
-
-app/main.py
-
-Contains the Streamlit frontend.
-
-ingest.py
-
-Reads documents and builds the ChromaDB knowledge base.
-
-5. Initial setup
-
-Create a virtual environment:
-
+```bash
 python -m venv venv
+```
 
 Activate it:
 
-venv\Scripts\activate
+**Windows:**
 
-Install dependencies:
+```powershell
+venv\Scripts\Activate.ps1
+```
 
+**Linux/macOS:**
+
+```bash
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-If packages are missing:
+### 4. Configure API Key
 
-pip install langchain
-pip install langchain-openai
-pip install langchain-chroma
-pip install chromadb
-pip install sentence-transformers
-pip install pypdf
-pip install streamlit
-pip install python-dotenv
-pip install ddgs
-6. Configure OpenRouter
+Create a `.env` file in the project root:
 
-Create .env in the project root:
+```env
+OPENROUTER_API_KEY=your_api_key_here
+```
 
-OPENROUTER_API_KEY=your_openrouter_api_key
+Never upload your actual API key to GitHub.
 
-Never commit .env to GitHub.
+### 5. Build the Knowledge Base
 
-The project uses OpenRouter through the OpenAI-compatible LangChain
-interface.
-
-The request is sent to:
-
-https://openrouter.ai/api/v1
-
-This does not mean that the project is using the OpenAI API.
-
-7. Add your documents
-
-Put the documents required for your problem statement inside:
-
-data/documents/
-
-Example:
-
-data/
-└── documents/
-    ├── handbook.pdf
-    ├── rules.pdf
-    ├── regulations.pdf
-    └── faq.pdf
-
-Only use documents relevant to your solution.
-
-8. Build the knowledge base
-
-Run:
-
+```bash
 python ingest.py
+```
 
-Expected process:
+This processes the available educational documents, generates embeddings, and stores them in ChromaDB.
 
-Loading PDF documents...
-        ↓
-Splitting documents into chunks...
-        ↓
-Creating embeddings...
-        ↓
-Adding chunks to ChromaDB...
-        ↓
-Knowledge base ready
-9. When should you run ingest.py?
+### 6. Launch the Application
 
-Run it when you:
-
-add PDFs
-remove PDFs
-replace PDFs
-substantially change your documents
-change the embedding model
-
-If you change the embedding model, delete:
-
-data/chroma_db/
-
-and run:
-
-python ingest.py
-10. Start the application
-
-Run:
-
-python run.py
-
-or:
-
-streamlit run app/main.py
-11. Test the starter project first
-
-Try:
-
-What is the minimum attendance requirement?
-
-The agent should use:
-
-search_knowledge_base
-
-Then try:
-
-What is the latest version of Python?
-
-The agent can use:
-
-web_search
-
-If both work, the starter project is ready.
-
-12. Exact hackathon workflow
-
-Follow these steps in order.
-
-Step 1 --- Understand the problem statement
-
-Write down:
-
-What is the problem?
-Who has the problem?
-What information is required?
-Where does the information come from?
-What should the agent do?
-What should the final user experience look like?
-
-Do not start coding immediately.
-
-Step 2 --- Identify the required knowledge
-
-Ask:
-
-What documents does my solution need?
-
-Examples:
-
-Education
-
-Syllabus
-Academic regulations
-Exam rules
-Placement policy
-
-Agriculture
-
-Crop guides
-Government schemes
-Farming manuals
-Agricultural guidelines
-
-Healthcare
-
-Hospital policies
-Patient information
-Medical guidelines
-Insurance documents
-
-Legal
-
-Acts
-Rules
-Policies
-Government documents
-
-Finance
-
-Reports
-Financial policies
-Product documents
-Regulations
-Step 3 --- Add documents
-
-Place relevant PDFs inside:
-
-data/documents/
-Step 4 --- Rebuild the knowledge base
-
-Run:
-
-python ingest.py
-
-Wait until ingestion finishes successfully.
-
-Step 5 --- Customize the agent
+```bash
+python -m streamlit run app/main.py
+```
 
 Open:
 
-app/agents/rag_agent.py
+`http://localhost:8501`
 
-Find:
+---
 
-SYSTEM_PROMPT = """
-...
-"""
+## 🔬 How It Works
 
-Change the prompt to describe your problem.
+**Step 1 – Input:** The student enters an algebraic equation and their individual solution steps.
 
-Example:
+**Step 2 – Analysis:** The system parses the equation and examines the transformations using mathematical verification.
 
-SYSTEM_PROMPT = """
-You are an agriculture information assistant.
+**Step 3 – Error Detection:** The system identifies the first mathematically incorrect transformation.
 
-Help farmers understand information from the
-provided agricultural documents.
+**Step 4 – Misconception Identification:** It associates the detected error with a likely mathematical misconception.
 
-Use the knowledge base for agriculture-related
-documents and use web search when current
-external information is required.
+**Step 5 – AI Explanation:** The AI agent retrieves relevant knowledge and generates a contextual explanation.
 
-Do not invent information.
+**Step 6 – Practice:** The student receives additional questions to reinforce the relevant concept.
 
-Clearly distinguish information from the
-knowledge base and web search.
-"""
+---
 
-The prompt should define:
+## 🎯 Expected Impact
 
-Who the agent is
-Who it helps
-What it should do
-Which tool to prefer
-What it must not do
-Step 6 --- Decide whether you need more tools
+- Helps identify the reasoning behind incorrect mathematical answers.
+- Supports more personalized learning.
+- Helps educators understand students' common algebraic difficulties.
+- Encourages conceptual understanding rather than answer memorization.
+- Provides a foundation for future intelligent tutoring systems.
 
-Ask:
+---
 
-Can my problem be solved using the knowledge base and web search?
+## ⚠️ Current Limitations
 
-If yes, do not add unnecessary complexity.
+Algebra Insight is a prototype and has certain limitations:
 
-If no, create a custom tool.
+- Misconception labels represent likely explanations, not definitive conclusions about a student's thinking.
+- Current mathematical analysis focuses on supported algebraic transformations.
+- AI-generated explanations may require mathematical verification.
+- The knowledge base depends on the quality and coverage of its source documents.
+- Further testing with real student responses is required.
 
-Possible tools:
+---
 
-Calculator
-Database
-Weather
-Maps
-Email
-Calendar
-Government API
-Recommendation engine
-Eligibility checker
-13. Adding a custom tool
+## 🚀 Future Enhancements
 
-Tools are created in:
+- Expand misconception detection to additional algebra topics.
+- Introduce student learning profiles and progress tracking.
+- Develop educator dashboards and classroom analytics.
+- Improve misconception classification using validated student-response datasets.
+- Add multilingual mathematical explanations.
+- Evaluate the system with real-world classroom data.
 
-app/agents/tools.py
+---
 
-Example:
+## 👥 Project Team
 
-from langchain_core.tools import tool
+**Algebra Insight is a collaborative project developed by three team members.**
 
+| Team Member | GitHub Profile | Responsibility |
+|---|---|---|
+| Member 1 | [@Mani-king](https://github.com/Mani-king) | Project architecture, AI integration and RAG |
+| Member 2 | [@USERNAME_2](https://github.com/USERNAME_2) | Frontend development and interface |
+| Member 3 | [@USERNAME_3](https://github.com/USERNAME_3) | Mathematical verification, testing and documentation |
 
-@tool
-def calculate(expression: str) -> str:
-    """
-    Calculate a mathematical expression.
-    """
+*Replace the placeholder usernames and responsibilities with the actual team details.*
 
-    try:
-        result = eval(expression, {"__builtins__": {}})
-        return str(result)
+---
 
-    except Exception as e:
-        return f"Calculation failed: {str(e)}"
+## 📖 Project Status
 
-Then add it to rag_agent.py:
+**Status:** Working Prototype
 
-tools=[
-    search_knowledge_base,
-    web_search,
-    calculate
-]
+Algebra Insight demonstrates an explainable approach to detecting algebraic errors through mathematical verification and AI-assisted educational explanations.
 
-For a production system, use a safer expression evaluator instead of
-unrestricted eval.
+---
 
-14. Example: Student Placement Agent
+## 📜 License
 
-Problem: Students don't know whether they are eligible for different
-placement opportunities.
+This project is developed for educational and research purposes.
 
-Documents:
+A license can be added to define permissions for reuse and distribution.
 
-placement_policy.pdf
-company_requirements.pdf
-placement_rules.pdf
+---
 
-Tools:
-
-search_knowledge_base
-web_search
-
-Possible custom tools:
-
-get_student_profile
-check_eligibility
-
-The agent can reason:
-
-Student Profile
-       +
-Company Requirements
-       +
-Placement Rules
-       ↓
-Eligibility Analysis
-       ↓
-Answer
-15. Example: Agriculture Agent
-
-Problem: Farmers struggle to find information about schemes and crop
-practices.
-
-Knowledge base:
-
-crop_guidelines.pdf
-scheme_guidelines.pdf
-farmer_benefits.pdf
-
-Tools:
-
-search_knowledge_base
-web_search
-
-Optional:
-
-weather_tool
-scheme_eligibility_tool
-16. Example: College Agent
-
-Problem: Students cannot easily find academic information.
-
-Documents:
-
-college_handbook.pdf
-academic_regulations.pdf
-examination_rules.pdf
-
-Tools:
-
-search_knowledge_base
-web_search
-
-Optional:
-
-attendance_tool
-student_profile_tool
-timetable_tool
-17. Multi-tool agent
-
-A strong Agentic RAG solution may use multiple tools.
-
-Example:
-
-Question:
-Can I write my end-semester exam with my current attendance?
-
-The agent may need:
-
-Student Attendance
-        +
-College Regulations
-        ↓
-Reasoning
-        ↓
-Answer
-
-The objective is not to add many tools.
-
-The objective is to add useful tools.
-
-18. Modify the UI
-
-Open:
-
-app/main.py
-
-You can customize:
-
-application name
-description
-branding
-input fields
-sidebar
-result layout
-source display
-additional controls
-
-For example:
-
-College Knowledge RAG Agent
-
-can become:
-
-AgriGuide AI
-AI-powered agricultural information assistant
-19. What NOT to change
-
-Unless the problem requires it, don't modify:
-
-embedding_manager.py
-retriever.py
-chroma_manager.py
-pdf_loader.py
-
-The hackathon focus should be:
-
-Documents
-Prompt
-Tools
-Agent behavior
-UI
-Problem-specific logic
-20. Short-hackathon execution plan
-
-If time is very limited:
-
-First 20--30 minutes
-
-Understand:
-
-Problem
-Target user
-Expected output
-Next 20--30 minutes
-
-Collect:
-
-5–15 relevant documents
-Next 20--30 minutes
-
-Run:
-
-python ingest.py
-
-Test retrieval.
-
-Next 30 minutes
-
-Modify:
-
-SYSTEM_PROMPT
-
-Test the agent.
-
-Next 30--60 minutes
-
-Add:
-
-one meaningful custom tool
-
-if required.
-
-Remaining time
-
-Improve:
-
-UI
-Testing
-Demo
-Presentation
-
-Do not spend the final hour rebuilding infrastructure.
-
-21. Testing checklist
-
-Every team should test:
-
-Test 1 --- Information that exists
-
-Ask something clearly present in the documents.
-
-Test 2 --- Information that does not exist
-
-The agent should not hallucinate.
-
-Test 3 --- Web search
-
-Ask a current/general question.
-
-Test 4 --- Multi-step question
-
-Ask something requiring multiple pieces of information.
-
-Test 5 --- Invalid/unrelated question
-
-The agent should respond appropriately.
-
-22. Common errors
-ModuleNotFoundError
-
-Example:
-
-No module named 'langchain_openai'
-
-Fix:
-
-pip install langchain-openai
-ChromaDB problems after changing embeddings
-
-Delete:
-
-data/chroma_db/
-
-Then:
-
-python ingest.py
-OpenRouter API key error
-
-Check .env:
-
-OPENROUTER_API_KEY=...
-
-Restart the application after changing .env.
-
-Web search error
-
-Install:
-
-pip install ddgs
-Empty knowledge base
-
-Check:
-
-data/documents/
-
-contains valid PDFs.
-
-Then:
-
-python ingest.py
-23. GitHub safety
-
-Recommended .gitignore:
-
-.env
-
-venv/
-.venv/
-
-__pycache__/
-*.py[cod]
-
-data/chroma_db/
-
-.streamlit/secrets.toml
-
-*.log
-
-.DS_Store
-Thumbs.db
-
-Never commit your API key.
-
-24. What makes a good hackathon project?
-
-A basic project:
-
-PDF
- ↓
-Question
- ↓
-Answer
-
-is only a basic RAG chatbot.
-
-A stronger project:
-
-Real Problem
-     ↓
-Relevant Knowledge
-     ↓
-RAG
-     ↓
-Agent
-     ↓
-Useful Tools
-     ↓
-Reasoning
-     ↓
-Action / Recommendation
-     ↓
-Good User Experience
-25. Minimum hackathon requirements
-
-Every team should have:
-
-Clear problem statement
-Relevant knowledge base
-RAG retrieval
-Agent
-At least one meaningful tool
-Working UI
-Source-aware answers
-Real demonstration
-
-Recommended:
-
-Web search
-One custom tool
-Better UI
-Error handling
-Evaluation questions
-
-Advanced:
-
-Database integration
-Multiple tools
-Multi-step reasoning
-Action tools
-Analytics
-Authentication
-Multi-agent architecture
-26. Final architecture
-
-Starter kit:
-
-                    USER
-                      ↓
-                 STREAMLIT UI
-                      ↓
-                    AGENT
-                      │
-             ┌────────┴────────┐
-             ↓                 ↓
-     Knowledge Search      Web Search
-             ↓                 ↓
-          ChromaDB          DuckDuckGo
-             ↓                 ↓
-       Local Embeddings      Internet
-             ↓
-            PDFs
-
-Students can extend it:
-
-                         USER
-                           ↓
-                         AGENT
-                           │
-       ┌───────────────────┼───────────────────┐
-       ↓                   ↓                   ↓
- Knowledge Base        Web Search         Custom Tools
-       ↓                   ↓                   ↓
-   ChromaDB             Internet          DB / API / etc.
-       │                   │                   │
-       └───────────────────┼───────────────────┘
-                           ↓
-                       REASONING
-                           ↓
-                       FINAL ACTION
-                           ↓
-                           UI
-27. Final mental model
-RAG
-=
-Give the AI access to useful knowledge.
-
-Agent
-=
-Give the AI the ability to choose and use tools.
-
-Tools
-=
-Give the AI capabilities.
-
-LLM
-=
-Give the AI reasoning and language ability.
-
-UI
-=
-Give the user a way to interact with the system.
-
-Together:
-
-              AGENTIC RAG
-                   │
-        ┌──────────┼──────────┐
-        ↓          ↓          ↓
-    Knowledge    Tools       LLM
-        │          │          │
-     ChromaDB   APIs/DB/Web  OpenRouter
-        │          │          │
-        └──────────┼──────────┘
-                   ↓
-                  UI
-28. Final rule for the hackathon
-
-Start with the starter kit. Understand it. Adapt it. Extend it. Do
-not rebuild it unless your problem genuinely requires a different
-architecture.
-
-The goal is not to write the most code.
-
-The goal is to build the best working solution to the problem
-statement in the available time.
+<p align="center">
+  <strong>Algebra Insight</strong><br>
+  Understand the mistake. Improve the learning.
+</p>
